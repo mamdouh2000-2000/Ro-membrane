@@ -1,6 +1,68 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+
+<script>
+(function(){
+  if (!window.location.hostname.endsWith("github.io")) return;
+  const _origFetch = window.fetch.bind(window);
+  let _piUrl = "";
+  const _snapPromise = _origFetch("./snapshot.json?t=" + Date.now(), {cache: "no-store"})
+    .then(r => r.ok ? r.json() : {}).catch(() => ({}));
+
+  async function _checkTunnel() {
+    try {
+      const r = await _origFetch("./tunnel.json?t=" + Date.now(), {cache: "no-store"});
+      const j = r.ok ? await r.json() : {};
+      if (j.url) {
+        const base = j.url.replace(/\/$/, "");
+        const ping = await _origFetch(base + "/api/state", {cache: "no-store"});
+        if (ping.ok) { _piUrl = base; return; }
+      }
+    } catch (e) {}
+    _piUrl = "";
+  }
+  _checkTunnel();
+  setInterval(_checkTunnel, 4000);
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const repMatch = url.match(/(\/reports\/[^?#]+)/);
+    if (repMatch) return _origFetch("." + repMatch[1], init);
+
+    const apiMatch = url.match(/(\/api\/[a-zA-Z0-9_\/-]+)/);
+    if (apiMatch) {
+      const ep = apiMatch[1];
+      if (_piUrl) {
+        try {
+          const liveRes = await _origFetch(_piUrl + ep, init);
+          if (liveRes.ok) return liveRes;
+        } catch (e) {}
+      }
+      const snap = await _snapPromise;
+      const data = (snap.apis && snap.apis[ep]) || (ep === "/api/state" ? snap.state : null);
+      if (data !== undefined && data !== null) {
+        return new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+    }
+    return _origFetch(input, init);
+  };
+
+  setInterval(() => {
+    document.querySelectorAll("img[src]").forEach(el => {
+      const s = el.getAttribute("src") || "";
+      const m = s.match(/(\/reports\/[^?#]+)/);
+      if (m && !s.startsWith("./reports/")) el.setAttribute("src", "." + m[1]);
+    });
+    document.querySelectorAll("a[href]").forEach(el => {
+      const s = el.getAttribute("href") || "";
+      const m = s.match(/(\/reports\/[^?#]+)/);
+      if (m && !s.startsWith("./reports/")) el.setAttribute("href", "." + m[1]);
+    });
+  }, 1000);
+})();
+</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEXTRONIC AQUAPURE AI — Smart RO Water Purification Platform</title>
@@ -1413,77 +1475,5 @@ function connectWS(port) {
 window.addEventListener("resize", drawAllCharts);
 boot();
 </script>
-
-<script>
-(function(){
-  if (!window.location.hostname.endsWith("github.io")) return;
-  window._piCloudUrl = "";
-  window.apiBase = () => window._piCloudUrl;
-
-  // تحويل مسار أي صورة في reports/ لتُقرأ مباشرة من GitHub Pages بسرعة وبدون الحاجة للراسبيري
-  function fixReportImages() {
-    document.querySelectorAll("img").forEach(img => {
-      const s = img.getAttribute("src") || "";
-      const idx = s.indexOf("/reports/");
-      if (idx !== -1 && !s.startsWith("./reports/")) {
-        img.src = "." + s.slice(idx);
-      }
-    });
-  }
-  setInterval(fixReportImages, 1500);
-
-  // تحميل الـ Snapshot (الـ Memories والنتائج) فور فتح الصفحة حتى لو الراسبيري مقفولة
-  async function loadOfflineSnapshot() {
-    try {
-      const r = await fetch("./snapshot.json?t=" + Date.now(), { cache: "no-store" });
-      if (!r.ok) return;
-      const snap = await r.json();
-      if (snap.state && !window._ghInitDone && typeof applyInit === "function") {
-        window._ghInitDone = true;
-        applyInit(snap.state);
-      }
-      if (snap.memory && typeof applyMemory === "function") {
-        applyMemory(snap.memory);
-      }
-      setTimeout(fixReportImages, 300);
-    } catch (e) {}
-  }
-
-  async function syncFromGithub() {
-    try {
-      const r = await fetch("./tunnel.json?t=" + Date.now(), { cache: "no-store" });
-      if (!r.ok) throw new Error("no tunnel");
-      const j = await r.json();
-      if (!j.url) throw new Error("empty url");
-      window._piCloudUrl = j.url.replace(/\/$/, "");
-      const st = await fetch(window._piCloudUrl + "/api/state", { cache: "no-store" });
-      if (!st.ok) throw new Error("pi offline");
-      const p = await st.json();
-      if (typeof setPill === "function") setPill("wsPill", "ok", "Raspberry Pi Online (Cloud)");
-      if (!window._ghLiveInit && typeof applyInit === "function") { window._ghLiveInit = true; applyInit(p); }
-      else {
-        if (p.aac && typeof renderAAC === "function") renderAAC(p.aac);
-        if (p.sensors && typeof updateSensorsUI === "function") updateSensorsUI(p.sensors);
-        if (p.telemetry && typeof updateTelemetry === "function") updateTelemetry(p.telemetry);
-        if (p.voice && typeof updateVoiceUI === "function") updateVoiceUI(p.voice);
-        if (p.lcd && typeof updateLcdUI === "function") updateLcdUI(p.lcd);
-        if (p.history && typeof applyHistory === "function") applyHistory(p.history);
-        if (p.memory && typeof applyMemory === "function") applyMemory(p.memory);
-        if (p.data && typeof applyDashData === "function") applyDashData(p.data);
-      }
-      fixReportImages();
-    } catch (e) {
-      if (typeof setPill === "function") setPill("wsPill", "danger", "Raspberry Pi Offline — Viewing Saved Results");
-    }
-  }
-
-  window.addEventListener("load", () => {
-    loadOfflineSnapshot();
-    syncFromGithub();
-    setInterval(syncFromGithub, 2500);
-  });
-})();
-</script>
-
 </body>
 </html>
