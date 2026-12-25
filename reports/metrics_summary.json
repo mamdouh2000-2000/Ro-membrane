@@ -1,0 +1,52 @@
+{
+  "model_type": "RandomForestClassifier (70 trees, max_depth=10) + Compiled Fast-Forest",
+  "features": [
+    "temp_c",
+    "tds_before_ppm",
+    "tds_after_ppm",
+    "tds_rejection_pct",
+    "tds_delta_ppm",
+    "flow_lpm",
+    "float_closed",
+    "est_ph",
+    "bio_risk_index"
+  ],
+  "train_rows": 240000,
+  "test_rows": 60000,
+  "total_rows": 300000,
+  "fast_inference_ms": 0.1287,
+  "sklearn_inference_ms": 79.018,
+  "metrics_multiclass": {
+    "accuracy": 0.99997,
+    "macro_f1": 0.99997,
+    "weighted_f1": 0.99997,
+    "macro_precision": 0.99997,
+    "macro_recall": 0.99997,
+    "macro_roc_auc": 1.0,
+    "log_loss": 0.00338
+  },
+  "metrics_binary": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "macro_f1": 1.0,
+    "brier_score": 3e-05
+  },
+  "real_hardware_holdout": {
+    "samples": 0,
+    "accuracy": null
+  },
+  "feature_importances": {
+    "temp_c": 0.01577,
+    "tds_before_ppm": 0.12732,
+    "tds_after_ppm": 0.16976,
+    "tds_rejection_pct": 0.00696,
+    "tds_delta_ppm": 0.02427,
+    "flow_lpm": 0.18544,
+    "float_closed": 0.0212,
+    "est_ph": 0.28412,
+    "bio_risk_index": 0.16516
+  },
+  "runtime_seconds": 162.2
+}
