@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXTRONIC AQUAPURE AI — Smart RO Water Purification Platform</title>
+  <style>
+    :root {
+      --bg: #050a14;
+      --bg-grad:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(139, 92, 246, 0.10), transparent 40%),
+        #050a14;
+      --panel: rgba(15, 23, 42, 0.88);
+      --surface: #070e1d;
+      --border: rgba(148, 163, 184, 0.17);
+      --text: #f1f5f9;
+      --soft: #cbd5e1;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --orange: #fb923c;
+      --red: #ef4444;
+      --violet: #a78bfa;
+      --radius: 18px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+    * { box-sizing: border-box; font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg-grad); background-attachment: fixed;
+      color: var(--text); min-height: 100vh; line-height: 1.5;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070d1b; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+    .app { max-width: 1520px; margin: 0 auto; padding: 18px 22px 72px; }
+    @media (max-width: 768px) { .app { padding: 12px 10px 54px; } }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      background: var(--panel); backdrop-filter: blur(16px); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 20px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo {
+      width: 48px; height: 48px; border-radius: 13px; flex-shrink: 0;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; color: #fff;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.36);
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; border: 1px solid rgba(148,163,184,0.24);
+      background: rgba(30,41,59,0.72); color: #cbd5e1; white-space: nowrap;
+    }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .pill.ok { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(16,185,129,0.45); }
+    .pill.ok .dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .pill.info { background: rgba(56,189,248,0.16); color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
+    .pill.info .dot { background: var(--cyan); }
+    .pill.warn { background: rgba(245,158,11,0.16); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
+    .pill.warn .dot { background: var(--amber); }
+    .pill.danger { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.5); }
+    .pill.danger .dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 11px 15px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: #0a1224; color: var(--soft);
+      padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; transition: 0.18s;
+    }
+    .tab-btn:hover { border-color: var(--cyan); color: #fff; }
+    .tab-btn.active { background: rgba(56,189,248,0.18); border-color: var(--cyan); color: #fff; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    button.btn, a.btn {
+      border: 1px solid rgba(148,163,184,0.22); border-radius: 10px; padding: 8px 13px;
+      font-weight: 700; font-size: 0.79rem; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.16s;
+      background: #101b33; color: #e2e8f0;
+    }
+    button.btn:hover, a.btn:hover { transform: translateY(-1px); border-color: var(--cyan); color: #fff; }
+    .btn.primary { background: linear-gradient(135deg, #0284c7, #059669); border-color: transparent; color: #fff; }
+    .btn.ha-btn {
+      background: linear-gradient(135deg, #10b981, #0ea5e9); border: 1px solid rgba(110,231,183,0.7);
+      color: #04131c; font-weight: 900; box-shadow: 0 0 18px rgba(16,185,129,0.35);
+    }
+    .btn.ha-btn.engaged {
+      background: linear-gradient(135deg, #f59e0b, #10b981); color: #04131c;
+      box-shadow: 0 0 24px rgba(245,158,11,0.5);
+    }
+    .btn.danger { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.55); color: #fecaca; }
+    .btn.danger:hover { background: #dc2626; color: #fff; }
+    .btn.emerald { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+    .btn.violet { background: rgba(167,139,250,0.18); border-color: rgba(167,139,250,0.5); color: #ddd6fe; }
+    .btn.amber { background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.5); color: #fde68a; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-title { margin: 0; font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .card-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .hero-banner {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: center;
+      background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(7,14,29,0.92));
+      border: 1px solid rgba(56,189,248,0.28); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 16px;
+    }
+    @media (max-width: 960px) { .hero-banner { grid-template-columns: 1fr; } }
+    .state-badge-big {
+      display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px;
+      font-weight: 900; font-size: 0.85rem; margin-bottom: 8px;
+    }
+    .hero-title { margin: 0; font-size: 1.55rem; font-weight: 900; }
+    .hero-ar { margin: 2px 0 6px; font-size: 1.05rem; color: var(--cyan); font-weight: 700; direction: rtl; text-align: left; }
+    .hero-advice { margin: 0; font-size: 0.86rem; color: var(--soft); }
+    .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mini-kpi {
+      background: rgba(7,14,29,0.8); border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px; text-align: center;
+    }
+    .mini-kpi .lbl { font-size: 0.71rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .mini-kpi .val { font-size: 1.35rem; font-weight: 900; margin-top: 2px; }
+
+    .sim-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .sim-btn {
+      border: 1px solid var(--border); background: #0a1326; color: var(--soft);
+      padding: 8px 13px; border-radius: 11px; font-weight: 700; font-size: 0.79rem;
+      cursor: pointer; transition: 0.16s;
+    }
+    .sim-btn:hover { border-color: var(--cyan); color: #fff; }
+    .sim-btn.active { background: rgba(56,189,248,0.22); border-color: var(--cyan); color: #fff; box-shadow: 0 0 14px rgba(56,189,248,0.25); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 15px; padding: 14px 16px;
+    }
+    .kpi-card .k-top { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .kpi-card .k-val { font-size: 1.55rem; font-weight: 900; margin: 5px 0 2px; }
+    .kpi-card .k-sub { font-size: 0.74rem; color: var(--soft); }
+
+    .charts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 1200px) { .charts-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 720px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 12px 14px;
+    }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.8rem; font-weight: 800; }
+    .chart-box canvas { width: 100%; height: 155px; display: block; }
+
+    .schematic-wrap {
+      background: #060d1c; border: 1px solid var(--border); border-radius: 15px; padding: 12px; overflow-x: auto;
+    }
+    .svg-valve { cursor: pointer; transition: 0.2s; }
+    .svg-valve:hover { filter: brightness(1.25); }
+    @keyframes flowDash { to { stroke-dashoffset: -28; } }
+    .pipe-flowing { stroke-dasharray: 8 6; animation: flowDash 0.85s linear infinite; }
+    @keyframes spinPump { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .pump-spin { transform-box: fill-box; transform-origin: center; animation: spinPump 1.1s linear infinite; }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    table.data-table th, table.data-table td {
+      padding: 9px 10px; border-bottom: 1px solid rgba(148,163,184,0.14); text-align: left;
+    }
+    table.data-table th { color: var(--cyan); font-weight: 800; background: rgba(7,14,29,0.75); position: sticky; top: 0; }
+    .table-scroll { max-height: 360px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+
+    .relay-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 1100px) { .relay-grid { grid-template-columns: repeat(2, 1fr); } }
+    .relay-card {
+      background: #081122; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: 0.18s;
+    }
+    .relay-card.on { border-color: var(--emerald); background: rgba(16,185,129,0.10); box-shadow: 0 0 18px rgba(16,185,129,0.18); }
+
+    .map-chk {
+      display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 28px;
+      border-radius: 8px; border: 1px solid var(--border); background: #0a1326; color: var(--muted);
+      font-weight: 800; font-size: 0.75rem; cursor: pointer; user-select: none;
+    }
+    .map-chk.checked { background: rgba(16,185,129,0.24); border-color: var(--emerald); color: #6ee7b7; }
+
+    input.inp, select.inp, textarea.inp {
+      background: #070e1d; border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 8px 11px; font-size: 0.83rem; outline: none;
+    }
+    input.inp:focus, select.inp:focus, textarea.inp:focus { border-color: var(--cyan); }
+
+    .chat-box {
+      height: 390px; overflow-y: auto; background: #060d1c; border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;
+    }
+    .msg { max-width: 86%; padding: 10px 14px; border-radius: 14px; font-size: 0.85rem; white-space: pre-wrap; line-height: 1.55; }
+    .msg.user { align-self: flex-end; background: rgba(2,132,199,0.26); border: 1px solid rgba(56,189,248,0.4); }
+    .msg.assistant { align-self: flex-start; background: rgba(15,23,42,0.92); border: 1px solid rgba(16,185,129,0.35); }
+    .msg .meta { font-size: 0.69rem; color: var(--muted); margin-bottom: 4px; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 1100px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .gallery-grid { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: #081122; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .chart-card img { width: 100%; height: 210px; object-fit: contain; background: #fff; cursor: zoom-in; }
+    .chart-card .c-foot { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(2,6,18,0.92); display: none;
+      align-items: center; justify-content: center; z-index: 999; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96%; max-height: 92vh; border-radius: 12px; background: #fff; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #0f172a; border: 1px solid var(--cyan);
+      color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 0.82rem; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5); z-index: 1000; display: none;
+    }
+    .slider-row { display: grid; grid-template-columns: 165px 1fr 75px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 0.82rem; }
+    pre.log-box {
+      background: #040914; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      font-size: 0.76rem; color: #a7f3d0; max-height: 220px; overflow: auto; margin: 10px 0 0;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" id="brandBadge">AQ</div>
+      <div>
+        <h1 id="brandTitle">NEXTRONIC AQUAPURE AI</h1>
+        <p>Smart Raspberry Pi 3 RO Water Purification • Edge Fast-Forest AI • Gemini Orchestrator</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill" id="pillWs"><span class="dot"></span>Connecting...</span>
+      <span class="pill" id="pillGpio"><span class="dot"></span>GPIO</span>
+      <span class="pill" id="pillTemp"><span class="dot"></span>DS18B20</span>
+      <span class="pill" id="pillAds"><span class="dot"></span>ADS1115</span>
+      <span class="pill" id="pillModel"><span class="dot"></span>AI Model</span>
+      <span class="pill" id="pillHA"><span class="dot"></span>High-Acc: OFF</span>
+      <span class="pill" id="pillVoice"><span class="dot"></span>Live Voice: OFF</span>
+    </div>
+  </header>
+
+  <!-- TOOLBAR -->
+  <nav class="toolbar">
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('live', this)">📊 Live Plant &amp; 6 Graphs</button>
+      <button class="tab-btn" onclick="switchTab('map', this)">🎛️ Automation &amp; Valve Map</button>
+      <button class="tab-btn" onclick="switchTab('lab', this)">🔧 Relays &amp; Sensor Lab</button>
+      <button class="tab-btn" onclick="switchTab('gemini', this)">🤖 Gemini AI &amp; Scripts</button>
+      <button class="tab-btn" onclick="switchTab('ai', this)">📈 AI Results &amp; 9 Charts</button>
+      <button class="tab-btn" onclick="switchTab('history', this)">🗄️ Database &amp; Exports</button>
+    </div>
+    <div class="actions">
+      <button class="btn ha-btn" id="btnHighAcc" onclick="toggleHighAccuracy()">⚡ HIGH ACCURACY LOCK</button>
+      <button class="btn violet" id="btnGeminiLive" onclick="toggleGeminiLive()">🎙️ Gemini Live</button>
+      <a class="btn emerald" href="/api/export/excel">📊 Excel</a>
+      <a class="btn amber" href="/api/export/pdf">📄 PDF</a>
+      <button class="btn danger" onclick="emergencyStop()">🛑 ALL OFF</button>
+    </div>
+  </nav>
+
+  <!-- ==================== TAB 1: LIVE PLANT & 6 GRAPHS ==================== -->
+  <section id="tab-live" class="tab-panel active">
+    <div class="hero-banner" id="heroBanner">
+      <div>
+        <div class="state-badge-big" id="heroBadge" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">● PURE_OPTIMAL</div>
+        <h2 class="hero-title" id="heroTitle">Pure Optimal Water</h2>
+        <div class="hero-ar" id="heroAr">مياه نقية مثالية</div>
+        <p class="hero-advice" id="heroAdvice">Monitoring RO filtration performance...</p>
+        <div id="haLockBanner" style="display:none;margin-top:10px;padding:8px 12px;border-radius:10px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.5);font-size:0.8rem;font-weight:700;color:#6ee7b7;"></div>
+      </div>
+      <div class="hero-metrics">
+        <div class="mini-kpi">
+          <div class="lbl">Live AI Confidence</div>
+          <div class="val" id="heroConf" style="color:var(--emerald)">--%</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="lbl">Model Accuracy</div>
+          <div class="val" id="heroBench" style="color:var(--cyan)">--%</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="lbl">Inference Speed</div>
+          <div class="val" id="heroLat" style="color:var(--violet)">-- ms</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATE ESTIMATOR / SIMULATOR BAR -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">🧪 Instant Water State Estimator &amp; Mode Control</h3>
+          <div class="card-sub">Switch between LIVE Raspberry Pi sensors or estimate any condition (Acid / Base / Microbial / High TDS / Fault) — readings, graphs &amp; mapped relays update live!</div>
+        </div>
+        <label style="font-size:0.8rem;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--cyan);font-weight:700;">
+          <input type="checkbox" id="chkSimAutoApply" checked /> Auto-fire mapped valves on click
+        </label>
+      </div>
+      <div class="sim-bar">
+        <button class="sim-btn active" id="simLive" onclick="setModeLive()">📡 LIVE PI SENSORS</button>
+        <button class="sim-btn" id="sim0" onclick="setSimState(0)">🟢 Pure Optimal</button>
+        <button class="sim-btn" id="sim1" onclick="setSimState(1)">🟡 Acidic (Acid)</button>
+        <button class="sim-btn" id="sim2" onclick="setSimState(2)">🔵 Alkaline (Base)</button>
+        <button class="sim-btn" id="sim3" onclick="setSimState(3)">🟣 Microbial / Bio-Risk</button>
+        <button class="sim-btn" id="sim4" onclick="setSimState(4)">🟠 High TDS Salinity</button>
+        <button class="sim-btn" id="sim5" onclick="setSimState(5)">🔴 Flow / Tank Fault</button>
+      </div>
+    </div>
+
+    <!-- LIVE INTERACTIVE RO HYDRAULIC PLANT SCHEMATIC -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">🚰 Live RO Plant Hydraulic Schematic (Click any Valve or Pump to toggle)</h3>
+          <div class="card-sub">Shows real-time Raspberry Pi 3 GPIO relay states, water flow animation, RO filtration drop &amp; float tank status</div>
+        </div>
+        <div id="activeRelaysText" class="pill info">Active Relays: None</div>
+      </div>
+      <div class="schematic-wrap">
+        <svg id="plantSvg" viewBox="0 0 1120 270" width="100%" height="255">
+          <rect x="20" y="75" width="105" height="120" rx="14" fill="#0d1b35" stroke="#38bdf8" stroke-width="2.2"/>
+          <rect x="24" y="115" width="97" height="76" rx="10" fill="rgba(56,189,248,0.28)"/>
+          <text x="72" y="102" fill="#e2e8f0" font-size="12" font-weight="800" text-anchor="middle">RAW FEED</text>
+          <text id="svgTdsIn" x="72" y="158" fill="#7dd3fc" font-size="13" font-weight="900" text-anchor="middle">-- ppm</text>
+
+          <line id="pipeIn" x1="125" y1="135" x2="365" y2="135" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+          <line id="pipeAcid" x1="250" y1="55" x2="250" y2="135" stroke="#334155" stroke-width="6"/>
+          <line id="pipeBase" x1="330" y1="55" x2="330" y2="135" stroke="#334155" stroke-width="6"/>
+          <line id="pipeMid" x1="435" y1="135" x2="545" y2="135" stroke="#334155" stroke-width="8"/>
+          <line id="pipeGood" x1="715" y1="115" x2="965" y2="115" stroke="#334155" stroke-width="8"/>
+          <line id="pipeDrain" x1="715" y1="160" x2="880" y2="215" stroke="#334155" stroke-width="7"/>
+          <line id="pipeBack" x1="630" y1="185" x2="630" y2="232" stroke="#334155" stroke-width="6"/>
+
+          <g class="svg-valve" id="svgR4" onclick="toggleRelayQuick(4)">
+            <rect x="150" y="110" width="76" height="50" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <text x="188" y="132" fill="#f8fafc" font-size="11" font-weight="800" text-anchor="middle">V4 INLET</text>
+            <text id="svgR4St" x="188" y="149" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">OFF • P37</text>
+          </g>
+
+          <g class="svg-valve" id="svgR2" onclick="toggleRelayQuick(2)">
+            <rect x="212" y="16" width="76" height="46" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="250" y="36" fill="#fde68a" font-size="11" font-weight="800" text-anchor="middle">V2 ACID</text>
+            <text id="svgR2St" x="250" y="52" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">OFF • P15</text>
+          </g>
+
+          <g class="svg-valve" id="svgR3" onclick="toggleRelayQuick(3)">
+            <rect x="294" y="16" width="76" height="46" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="332" y="36" fill="#bae6fd" font-size="11" font-weight="800" text-anchor="middle">V3 BASE</text>
+            <text id="svgR3St" x="332" y="52" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">OFF • P16</text>
+          </g>
+
+          <g class="svg-valve" id="svgR6" onclick="toggleRelayQuick(6)">
+            <circle cx="400" cy="135" r="36" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
+            <g id="svgPumpBlades">
+              <line x1="382" y1="135" x2="418" y2="135" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+              <line x1="400" y1="117" x2="400" y2="153" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <text x="400" y="188" fill="#f8fafc" font-size="11" font-weight="900" text-anchor="middle">RO PUMP (R6)</text>
+            <text id="svgR6St" x="400" y="203" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">OFF • BCM16</text>
+          </g>
+
+          <rect x="545" y="84" width="170" height="102" rx="16" fill="#0b1830" stroke="#10b981" stroke-width="2.4"/>
+          <text x="630" y="110" fill="#6ee7b7" font-size="12" font-weight="900" text-anchor="middle">RO MEMBRANE</text>
+          <text id="svgRej" x="630" y="138" fill="#fff" font-size="18" font-weight="900" text-anchor="middle">--% REJ</text>
+          <text id="svgTempFlow" x="630" y="164" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">--°C | -- L/m</text>
+
+          <g class="svg-valve" id="svgR7" onclick="toggleRelayQuick(7)">
+            <rect x="576" y="216" width="108" height="42" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+            <text x="630" y="234" fill="#ddd6fe" font-size="10.5" font-weight="800" text-anchor="middle">V6 BACKWASH</text>
+            <text id="svgR7St" x="630" y="249" fill="#94a3b8" font-size="9.5" font-weight="700" text-anchor="middle">OFF • P13</text>
+          </g>
+
+          <g class="svg-valve" id="svgR1" onclick="toggleRelayQuick(1)">
+            <rect x="780" y="90" width="96" height="50" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <text x="828" y="112" fill="#a7f3d0" font-size="11" font-weight="800" text-anchor="middle">V1 GOOD</text>
+            <text id="svgR1St" x="828" y="129" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">OFF • P11</text>
+          </g>
+
+          <g class="svg-valve" id="svgR5" onclick="toggleRelayQuick(5)">
+            <rect x="780" y="196" width="114" height="50" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+            <text x="837" y="218" fill="#fed7aa" font-size="11" font-weight="800" text-anchor="middle">V5 DRAIN/BIO</text>
+            <text id="svgR5St" x="837" y="235" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">OFF • P38</text>
+          </g>
+
+          <rect x="965" y="65" width="130" height="145" rx="14" fill="#0d1b35" stroke="#10b981" stroke-width="2.4"/>
+          <rect id="svgPureWaterFill" x="970" y="120" width="120" height="85" rx="10" fill="rgba(16,185,129,0.30)"/>
+          <text x="1030" y="92" fill="#e2e8f0" font-size="12" font-weight="800" text-anchor="middle">PURE TANK</text>
+          <text id="svgTdsOut" x="1030" y="145" fill="#6ee7b7" font-size="14" font-weight="900" text-anchor="middle">-- ppm</text>
+          <text id="svgFloat" x="1030" y="175" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">FLOAT: OPEN</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 8 SENSOR KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="k-top"><span>🌡️ Temperature (DS18B20)</span><span>1-Wire</span></div>
+        <div class="k-val" id="kTemp" style="color:var(--amber)">-- °C</div>
+        <div class="k-sub">Thermal compensation active</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-top"><span>💧 TDS Before (ADS A1)</span><span id="kV0">-- V</span></div>
+        <div class="k-val" id="kTdsIn" style="color:var(--orange)">-- ppm</div>
+        <div class="k-sub">Raw feed water salinity</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-top"><span>✨ TDS After (ADS A0)</span><span id="kV1">-- V</span></div>
+        <div class="k-val" id="kTdsOut" style="color:var(--emerald)">-- ppm</div>
+        <div class="k-sub">Purified RO output</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-top"><span>🛡️ RO Rejection Efficiency</span><span>Delta</span></div>
+        <div class="k-val" id="kRej" style="color:var(--cyan)">-- %</div>
+        <div class="k-sub" id="kDelta">Delta: -- ppm</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-top"><span>🌊 Water Flow (BCM 24)</span><span id="kHz">-- Hz</span></div>
+        <div class="k-val" id="kFlow" style="color:var(--cyan)">-- L/m</div>
+        <div class="k-sub">Pulse sensor real-time rate</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-top"><span>🎚️ Float Switch (BCM 25)</span><span>Tank Guard</span></div>
+        <div class="k-val" id="kFloat">--</div>
+        <div class="k-sub" id="kFloatSub">Dry-run &amp; overflow guard</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-top"><span>⚗️ Estimated pH Signature</span><span>Acid / Base</span></div>
+        <div class="k-val" id="kPh" style="color:var(--violet)">--</div>
+        <div class="k-sub" id="kPhSub">Neutral range: 6.5–7.8</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-top"><span>🦠 Microbial Bio-Risk</span><span>0–100</span></div>
+        <div class="k-val" id="kBio" style="color:#f472b6">--</div>
+        <div class="k-sub">Temp + Stagnation + Organic TDS</div>
+      </div>
+    </div>
+
+    <!-- 6 LIVE REAL-TIME TELEMETRY CHARTS -->
+    <div class="charts-grid">
+      <div class="chart-box">
+        <div class="chart-head"><span>1. TDS Before vs After (ppm)</span><span style="color:var(--emerald)">Live</span></div>
+        <canvas id="cTds"></canvas>
+      </div>
+      <div class="chart-box">
+        <div class="chart-head"><span>2. RO Rejection Efficiency (%)</span><span style="color:var(--cyan)">Live</span></div>
+        <canvas id="cRej"></canvas>
+      </div>
+      <div class="chart-box">
+        <div class="chart-head"><span>3. Water Temperature (°C)</span><span style="color:var(--amber)">Live</span></div>
+        <canvas id="cTemp"></canvas>
+      </div>
+      <div class="chart-box">
+        <div class="chart-head"><span>4. Flow Rate (L/min)</span><span style="color:var(--cyan)">Live</span></div>
+        <canvas id="cFlow"></canvas>
+      </div>
+      <div class="chart-box">
+        <div class="chart-head"><span>5. ADS1115 Raw Voltage (A0 &amp; A1)</span><span style="color:var(--violet)">Volts</span></div>
+        <canvas id="cVolt"></canvas>
+      </div>
+      <div class="chart-box">
+        <div class="chart-head"><span>6. AI 6-State Probabilities (%)</span><span style="color:var(--emerald)">Fast-Forest</span></div>
+        <canvas id="cProbs"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: AUTOMATION & VALVE MAP ==================== -->
+  <section id="tab-map" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">🎛️ State → Valve &amp; Pump Automation Map (Team Configuration Slide)</h3>
+          <div class="card-sub">Choose exactly which Valves &amp; Pump open for each AI-trained water state. Click Save to apply immediately on the Raspberry Pi!</div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" onclick="saveAutomationMap()">💾 Save &amp; Sync to Pi</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:18px;margin-bottom:14px;padding:12px;background:#070e1d;border-radius:12px;border:1px solid var(--border);">
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:700;cursor:pointer;">
+          <input type="checkbox" id="ruleAutoExec" /> Auto-Execute Valves on AI State Change
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:700;cursor:pointer;">
+          <input type="checkbox" id="ruleInterlock" checked /> Safety Interlock (Never allow Acid V2 + Base V3 together)
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:700;">
+          High-Accuracy Gate (%):
+          <input class="inp" type="number" id="ruleHaThresh" min="50" max="99" value="90" style="width:74px;" />
+        </label>
+      </div>
+
+      <div class="table-scroll" style="max-height:none;">
+        <table class="data-table" id="mapTable">
+          <thead>
+            <tr>
+              <th>AI Water State</th>
+              <th>V1 (P11)</th>
+              <th>V2 Acid (P15)</th>
+              <th>V3 Base (P16)</th>
+              <th>V4 Inlet (P37)</th>
+              <th>V5 Drain (P38)</th>
+              <th>Pump (R6)</th>
+              <th>V6 Aux (P13)</th>
+              <th>Team Note / Function</th>
+              <th>Test</th>
+            </tr>
+          </thead>
+          <tbody id="mapTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">🔌 Custom Relay Names &amp; BCM Pin Mapping</h3>
+          <div class="card-sub">Pre-configured with your verified Raspberry Pi 3 wiring. Edit any label or BCM pin if your team moves a wire.</div>
+        </div>
+        <button class="btn emerald" onclick="saveRelayMeta()">💾 Save Pin Configuration</button>
+      </div>
+      <div class="table-scroll" style="max-height:none;">
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>Display Name</th><th>Physical Pin</th><th>BCM GPIO</th><th>Description</th></tr></thead>
+          <tbody id="pinTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: RELAYS & MANUAL SENSOR LAB ==================== -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">⚡ Direct Raspberry Pi 3 Relay &amp; Pump Controls</h3>
+          <div class="card-sub">Manual override for every connected valve and the main RO pump</div>
+        </div>
+        <button class="btn danger" onclick="emergencyStop()">🛑 Turn ALL Relays OFF</button>
+      </div>
+      <div class="relay-grid" id="relayCards"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">🔬 Manual Sensor Estimation Lab</h3>
+          <div class="card-sub">Dial custom readings to test AI classification boundaries &amp; High-Accuracy triggers</div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" onclick="applyManualLab()">▶ Inject Manual Readings</button>
+          <button class="btn" onclick="setModeLive()">📡 Return to LIVE</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div>
+          <div class="slider-row"><span>Temperature (°C)</span><input type="range" id="slTemp" min="10" max="48" step="0.5" value="23" oninput="syncSl('slTemp','vTemp')"><span id="vTemp">23.0</span></div>
+          <div class="slider-row"><span>TDS Before (ppm)</span><input type="range" id="slTb" min="50" max="2000" step="10" value="290" oninput="syncSl('slTb','vTb')"><span id="vTb">290</span></div>
+          <div class="slider-row"><span>TDS After (ppm)</span><input type="range" id="slTa" min="5" max="800" step="5" value="22" oninput="syncSl('slTa','vTa')"><span id="vTa">22</span></div>
+          <div class="slider-row"><span>Flow Rate (L/min)</span><input type="range" id="slFlow" min="0" max="5" step="0.05" value="2.4" oninput="syncSl('slFlow','vFlow')"><span id="vFlow">2.40</span></div>
+        </div>
+        <div>
+          <div class="slider-row"><span>Estimated pH</span><input type="range" id="slPh" min="2.5" max="12.0" step="0.1" value="7.1" oninput="syncSl('slPh','vPh')"><span id="vPh">7.1</span></div>
+          <div class="slider-row"><span>Bio-Risk Index</span><input type="range" id="slBio" min="0" max="100" step="1" value="8" oninput="syncSl('slBio','vBio')"><span id="vBio">8</span></div>
+          <div class="slider-row"><span>Float Switch</span>
+            <select class="inp" id="slFloat"><option value="0">OPEN (Tank Filling)</option><option value="1">CLOSED (Tank Full)</option></select>
+            <span>BCM 25</span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:12px;">
+            <span style="font-size:0.8rem;color:var(--muted);">Flow Calibration (pulses/L):</span>
+            <input class="inp" id="cfgPulses" type="number" value="450" style="width:90px;" />
+            <button class="btn emerald" onclick="saveHardwareSettings()">Save Cal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: GEMINI AI ORCHESTRATOR & SCRIPTS ==================== -->
+  <section id="tab-gemini" class="tab-panel">
+    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">🤖 Gemini AI Smart Orchestrator &amp; Script-to-Hardware Controller</h3>
+            <div class="card-sub">Write any command or automation script in Arabic or English — Gemini explains what happened AND executes/updates the Raspberry Pi!</div>
+          </div>
+          <button class="btn emerald" onclick="quickAsk('حلل قراءات السنسورات الحالية والحالة والريليهات الشغالة واديني ملخص واضح')">📝 AI Status Report</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <button class="btn" onclick="quickAsk('لما المية تبقى بيز شغل فالف 2 وفالف 4 والبمب')">⚡ ربط حالة البيز</button>
+          <button class="btn" onclick="quickAsk('لما المية تبقى أسيد شغل فالف 3 وفالف 4 والبمب')">⚡ ربط حالة الأسيد</button>
+          <button class="btn" onclick="quickAsk('لما يكون في كائنات دقيقة شغل فالف 5 وفالف 6 والبمب')">⚡ ربط الكائنات الدقيقة</button>
+          <button class="btn" onclick="quickAsk('شغل وضع البيز دلوقتي ووريني القراءات')">🧪 جرب وضع البيز</button>
+          <button class="btn" onclick="quickAsk('فعل وضع الهاي أكيوراسي دلوقتي')">🚀 فعل High Accuracy</button>
+        </div>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div style="display:flex;gap:8px;">
+          <input class="inp" id="chatInput" style="flex:1;" placeholder="اكتب سكريبت أو أمر لجيميناي بالعربي أو الإنجليزي (مثال: لما المية تبقى بيز شغل فالف 2 والبمب)..." onkeydown="if(event.key==='Enter')sendChat()" />
+          <button class="btn primary" id="btnSendChat" onclick="sendChat()">Send to Gemini ▶</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">⚙️ Gemini API &amp; Exhibition Live Voice</h3>
+            <div class="card-sub">Works cleanly in Text-Only mode without mic. Enable Gemini Live anytime at the exhibition!</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <label style="font-size:0.8rem;font-weight:700;color:var(--soft);">GEMINI_API_KEY
+            <input class="inp" id="cfgApiKey" type="password" placeholder="AIzaSy..." style="width:100%;margin-top:4px;" />
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;cursor:pointer;">
+            <input type="checkbox" id="cfgActiveLow" checked /> Relay Board ACTIVE_LOW (Standard opto-relay)
+          </label>
+          <button class="btn primary" onclick="saveApiConfig()">💾 Save Gemini &amp; Hardware Config</button>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;">
+
+          <div>
+            <div style="font-size:0.85rem;font-weight:800;margin-bottom:6px;">🎙️ Optional Gemini Live Voice Mode</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
+              System runs 100% smoothly without microphone/speaker. When you attach a USB mic &amp; speaker at the exhibition, click below to start Live Voice!
+            </div>
+            <button class="btn violet" style="width:100%;justify-content:center;" id="btnGeminiLive2" onclick="toggleGeminiLive()">🎙️ Start Gemini Live Voice</button>
+            <div id="voiceStatusTxt" style="font-size:0.77rem;color:var(--cyan);margin-top:8px;">Status: standby</div>
+          </div>
+
+          <div style="padding:10px;background:#070e1d;border-radius:11px;border:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:0.78rem;font-weight:800;">Audio Devices (PipeWire)</span>
+              <button class="btn" style="padding:4px 8px;font-size:0.72rem;" onclick="loadAudioDevices()">Refresh</button>
+            </div>
+            <select class="inp" id="selSink" style="width:100%;margin-bottom:6px;"></select>
+            <select class="inp" id="selSource" style="width:100%;margin-bottom:6px;"></select>
+            <button class="btn emerald" style="width:100%;justify-content:center;font-size:0.76rem;" onclick="applyAudioDevices()">Apply Default Audio</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: AI RESULTS & 9 POSTER CHARTS ==================== -->
+  <section id="tab-ai" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">🧠 Edge AI Model Training &amp; 300,000-Row Benchmark</h3>
+          <div class="card-sub">Generate the 300k water dataset &amp; train RandomForest + Fast-Forest directly on Raspberry Pi 3</div>
+        </div>
+        <div class="actions">
+          <button class="btn amber" onclick="triggerJob('generate_dataset')">1️⃣ Generate 300k Dataset</button>
+          <button class="btn primary" onclick="triggerJob('train_model')">2️⃣ Train AI + 9 Poster Charts</button>
+          <button class="btn" onclick="loadReports()">🔄 Refresh Results</button>
+        </div>
+      </div>
+      <pre class="log-box" id="jobLogBox" style="display:none;"></pre>
+
+      <div class="kpi-grid" style="margin-top:12px;">
+        <div class="kpi-card"><div class="k-top"><span>6-Class Accuracy</span><span>Test Set</span></div><div class="k-val" id="mAcc" style="color:var(--emerald)">--%</div><div class="k-sub" id="mRows">Rows: --</div></div>
+        <div class="kpi-card"><div class="k-top"><span>Macro F1 / ROC-AUC</span><span>Balanced</span></div><div class="k-val" id="mF1" style="color:var(--cyan)">--</div><div class="k-sub" id="mAuc">ROC-AUC: --</div></div>
+        <div class="kpi-card"><div class="k-top"><span>Binary Safety Gate</span><span>Safe vs Alert</span></div><div class="k-val" id="mBinAcc" style="color:var(--violet)">--%</div><div class="k-sub" id="mBrier">Brier: --</div></div>
+        <div class="kpi-card"><div class="k-top"><span>Fast-Forest Speed</span><span>Pi 3 Edge</span></div><div class="k-val" id="mLat" style="color:var(--amber)">-- ms</div><div class="k-sub" id="mSkLat">sklearn: -- ms</div></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:16px;">
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">📊 6-Class Confusion Matrix</h3>
+        <div class="table-scroll" id="cmMultiWrap">Train model to populate confusion matrix.</div>
+      </div>
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">🛡️ Binary Safety Confusion Matrix</h3>
+        <div class="table-scroll" id="cmBinWrap">Train model to populate binary matrix.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">🖼️ 9 High-DPI Poster-Ready AI Evaluation Charts</h3>
+          <div class="card-sub">Click any chart to zoom full-screen or download high-resolution PNG directly for your poster</div>
+        </div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:8px;">📄 Full Classification Report</h3>
+      <pre class="log-box" id="repTextBox" style="max-height:300px;color:#e2e8f0;">No report generated yet.</pre>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: DATABASE HISTORY & EXPORTS ==================== -->
+  <section id="tab-history" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">🗄️ Local SQLite Database &amp; Report Exports</h3>
+          <div class="card-sub">Every state transition, sensor snapshot, valve action &amp; Gemini decision is automatically persisted</div>
+        </div>
+        <div class="actions">
+          <a class="btn emerald" href="/api/export/excel">📊 Download 6-Sheet Excel (.xlsx)</a>
+          <a class="btn amber" href="/api/export/pdf">📄 Download Executive PDF (.pdf)</a>
+          <button class="btn" onclick="loadMemory()">🔄 Refresh</button>
+          <button class="btn danger" onclick="clearHistory()">🗑️ Clear Logs</button>
+        </div>
+      </div>
+      <div class="pills" id="dbStatsPills" style="margin-bottom:12px;"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">📌 Recorded Water State Transitions</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Time</th><th>Transition</th><th>Conf</th><th>Source</th><th>Relays</th></tr></thead>
+            <tbody id="evtBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">⚡ Relay &amp; Pump Action Audit Log</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Time</th><th>Relay</th><th>Action</th><th>Source</th><th>Note</th></tr></thead>
+            <tbody id="relLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:10px;">📉 Recent Sensor Telemetry Database</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Time</th><th>Mode</th><th>State</th><th>Temp</th><th>TDS In</th><th>TDS Out</th><th>Rej%</th><th>Flow</th><th>pH</th><th>Bio</th></tr></thead>
+          <tbody id="telBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="Chart Preview" />
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let STATE = null;
+let HISTORY = [];
+let MAP_DRAFT = null;
+let PIN_DRAFT = null;
+let ws = null;
+
+const STATE_LIST = [
+  { id: 0, name: "PURE_OPTIMAL", short: "PURE", color: "#10b981" },
+  { id: 1, name: "ACIDIC_WATER", short: "ACID", color: "#f59e0b" },
+  { id: 2, name: "ALKALINE_BASE_WATER", short: "BASE", color: "#38bdf8" },
+  { id: 3, name: "MICROBIAL_BIO_RISK", short: "BIO_RISK", color: "#a78bfa" },
+  { id: 4, name: "HIGH_TDS_SALINITY", short: "HIGH_TDS", color: "#fb923c" },
+  { id: 5, name: "FLOW_OR_TANK_FAULT", short: "FAULT", color: "#ef4444" },
+];
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+  if (id === "ai") loadReports();
+  if (id === "history" || id === "gemini") loadMemory();
+  if (id === "map") renderAutomationMap();
+  if (id === "gemini") loadAudioDevices();
+}
+
+async function apiPost(url, body) {
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body || {}),
+  });
+  return r.json();
+}
+
+function setPill(id, ok, text, cls) {
+  const el = document.getElementById(id);
+  el.className = "pill " + (cls || (ok ? "ok" : "warn"));
+  el.innerHTML = `<span class="dot"></span>${text}`;
+}
+
+function syncSl(slId, valId) {
+  document.getElementById(valId).textContent = document.getElementById(slId).value;
+}
+
+function renderAll(data) {
+  if (!data || !data.state) return;
+  STATE = data.state;
+  if (Array.isArray(data.history)) HISTORY = data.history;
+
+  const s = STATE.sensors || {};
+  const hw = STATE.hw_status || {};
+
+  setPill("pillGpio", hw.gpio_ready, hw.gpio_ready ? "GPIO: READY" : "GPIO: VIRTUAL", hw.gpio_ready ? "ok" : "info");
+  setPill("pillTemp", hw.ds18b20_connected, hw.ds18b20_connected ? "DS18B20: OK" : "DS18B20: SIM/NA", hw.ds18b20_connected ? "ok" : "warn");
+  setPill("pillAds", hw.ads1115_connected, hw.ads1115_connected ? "ADS1115: 0x48" : "ADS1115: SIM/NA", hw.ads1115_connected ? "ok" : "warn");
+  setPill("pillModel", STATE.model_loaded, STATE.model_loaded ? "AI: FAST-FOREST" : "AI: HEURISTIC", STATE.model_loaded ? "ok" : "warn");
+  setPill("pillHA", STATE.high_accuracy_locked, STATE.high_accuracy_locked ? "High-Acc: LOCKED" : "High-Acc: STANDBY", STATE.high_accuracy_locked ? "ok" : "info");
+  setPill("pillVoice", STATE.voice_live_active, STATE.voice_live_active ? "Live Voice: ON" : "Live Voice: OFF", STATE.voice_live_active ? "ok" : "info");
+
+  const haBtn = document.getElementById("btnHighAcc");
+  haBtn.classList.toggle("engaged", !!STATE.high_accuracy_locked);
+  haBtn.textContent = STATE.high_accuracy_locked ? "⚡ HIGH ACCURACY ACTIVE" : "⚡ HIGH ACCURACY LOCK";
+
+  const vBtn = document.getElementById("btnGeminiLive");
+  const vBtn2 = document.getElementById("btnGeminiLive2");
+  vBtn.textContent = STATE.voice_live_active ? "⏹️ Stop Gemini Live" : "🎙️ Gemini Live";
+  vBtn2.textContent = STATE.voice_live_active ? "⏹️ Stop Gemini Live Voice" : "🎙️ Start Gemini Live Voice";
+  document.getElementById("voiceStatusTxt").textContent = "Status: " + (STATE.voice_live_status || "standby");
+
+  const col = STATE.state_color || "#10b981";
+  const badge = document.getElementById("heroBadge");
+  badge.style.background = col + "28";
+  badge.style.color = col;
+  badge.style.border = `1px solid ${col}88`;
+  badge.textContent = `● ${STATE.state_name}  [${STATE.mode}]`;
+  document.getElementById("heroTitle").textContent = STATE.state_title;
+  document.getElementById("heroAr").textContent = STATE.state_title_ar || "";
+  document.getElementById("heroAdvice").textContent = STATE.advice;
+  document.getElementById("heroConf").textContent = (STATE.confidence_pct || 0).toFixed(1) + "%";
+  document.getElementById("heroBench").textContent = STATE.benchmark_accuracy_pct ? STATE.benchmark_accuracy_pct.toFixed(2) + "%" : "Train AI";
+  document.getElementById("heroLat").textContent = (STATE.inference_ms || 0).toFixed(3) + " ms";
+
+  const haBan = document.getElementById("haLockBanner");
+  if (STATE.high_accuracy_locked && STATE.high_accuracy_info && STATE.high_accuracy_info.state_name) {
+    const info = STATE.high_accuracy_info;
+    haBan.style.display = "block";
+    haBan.textContent = `⚡ HIGH ACCURACY VERIFIED: ${info.live_confidence_pct}% Live Confidence | ${info.benchmark_accuracy_pct}% Model Accuracy → Executed Relays [${(info.executed_relays||[]).join(", ")}]`;
+  } else {
+    haBan.style.display = "none";
+  }
+
+  document.querySelectorAll(".sim-btn").forEach(b => b.classList.remove("active"));
+  if (STATE.mode === "LIVE") {
+    document.getElementById("simLive").classList.add("active");
+  } else if (STATE.sim_state_id !== null && STATE.sim_state_id !== undefined) {
+    const sb = document.getElementById("sim" + STATE.sim_state_id);
+    if (sb) sb.classList.add("active");
+  }
+
+  document.getElementById("kTemp").textContent = `${Number(s.temp_c || 0).toFixed(2)} °C`;
+  document.getElementById("kTdsIn").textContent = `${Number(s.tds_before_ppm || 0).toFixed(1)} ppm`;
+  document.getElementById("kV0").textContent = `${Number(s.tds_before_v || 0).toFixed(4)} V`;
+  document.getElementById("kTdsOut").textContent = `${Number(s.tds_after_ppm || 0).toFixed(1)} ppm`;
+  document.getElementById("kV1").textContent = `${Number(s.tds_after_v || 0).toFixed(4)} V`;
+  document.getElementById("kRej").textContent = `${Number(s.tds_rejection_pct || 0).toFixed(1)} %`;
+  document.getElementById("kDelta").textContent = `Delta: ${Number(s.tds_delta_ppm || 0).toFixed(1)} ppm`;
+  document.getElementById("kFlow").textContent = `${Number(s.flow_lpm || 0).toFixed(2)} L/m`;
+  document.getElementById("kHz").textContent = `${Number(s.flow_hz || 0).toFixed(1)} Hz`;
+  document.getElementById("kFloat").textContent = s.float_closed ? "CLOSED" : "OPEN";
+  document.getElementById("kFloat").style.color = s.float_closed ? "var(--red)" : "var(--emerald)";
+  document.getElementById("kFloatSub").textContent = s.float_closed ? "Tank FULL — Cutoff active" : "Tank ready / filling";
+  document.getElementById("kPh").textContent = Number(s.est_ph || 7.0).toFixed(2);
+  document.getElementById("kBio").textContent = `${Number(s.bio_risk_index || 0).toFixed(1)} / 100`;
+
+  updateSchematic(STATE.relays || {}, s);
+  renderRelayCards(STATE.relays || {});
+  drawAllCharts();
+
+  if (data.job && (data.job.running || data.job.log)) {
+    const jb = document.getElementById("jobLogBox");
+    jb.style.display = "block";
+    jb.textContent = `[${data.job.name}] ${data.job.running ? "RUNNING..." : "DONE"}\n${data.job.log}`;
+  }
+}
+
+function updateSchematic(relays, s) {
+  const active = STATE.active_relays || [];
+  document.getElementById("activeRelaysText").textContent =
+    active.length ? "Active Relays: " + active.map(id => relays[id]?.name || ("R" + id)).join(" | ") : "Active Relays: ALL OFF";
+
+  document.getElementById("svgTdsIn").textContent = `${Number(s.tds_before_ppm || 0).toFixed(0)} ppm`;
+  document.getElementById("svgTdsOut").textContent = `${Number(s.tds_after_ppm || 0).toFixed(0)} ppm`;
+  document.getElementById("svgRej").textContent = `${Number(s.tds_rejection_pct || 0).toFixed(1)}% REJ`;
+  document.getElementById("svgTempFlow").textContent = `${Number(s.temp_c || 0).toFixed(1)}°C | ${Number(s.flow_lpm || 0).toFixed(2)} L/m`;
+  document.getElementById("svgFloat").textContent = s.float_closed ? "FLOAT: FULL" : "FLOAT: OPEN";
+  document.getElementById("svgPureWaterFill").setAttribute("y", s.float_closed ? "96" : "138");
+  document.getElementById("svgPureWaterFill").setAttribute("height", s.float_closed ? "109" : "67");
+
+  const isOn = id => !!(relays[String(id)] && relays[String(id)].on);
+  for (let id = 1; id <= 7; id++) {
+    const g = document.getElementById("svgR" + id);
+    const st = document.getElementById("svgR" + id + "St");
+    if (!g || !st) continue;
+    const on = isOn(id);
+    const shape = g.querySelector("rect, circle");
+    if (shape) {
+      shape.setAttribute("fill", on ? "#064e3b" : "#1e293b");
+      shape.setAttribute("stroke", on ? "#10b981" : "#64748b");
+    }
+    const meta = relays[String(id)] || {};
+    st.textContent = (on ? "ON" : "OFF") + (id === 6 ? ` • BCM${meta.bcm}` : ` • P${meta.phys_pin}`);
+    st.setAttribute("fill", on ? "#6ee7b7" : "#94a3b8");
+  }
+
+  document.getElementById("svgPumpBlades").classList.toggle("pump-spin", isOn(6));
+
+  const setPipe = (pid, active, col) => {
+    const el = document.getElementById(pid);
+    el.setAttribute("stroke", active ? col : "#334155");
+    el.classList.toggle("pipe-flowing", active);
+  };
+  setPipe("pipeIn", isOn(4) || isOn(6), "#38bdf8");
+  setPipe("pipeAcid", isOn(2), "#f59e0b");
+  setPipe("pipeBase", isOn(3), "#38bdf8");
+  setPipe("pipeMid", isOn(6), "#38bdf8");
+  setPipe("pipeGood", isOn(1), "#10b981");
+  setPipe("pipeDrain", isOn(5), "#fb923c");
+  setPipe("pipeBack", isOn(7), "#a78bfa");
+}
+
+function renderRelayCards(relays) {
+  const wrap = document.getElementById("relayCards");
+  if (!wrap) return;
+  let html = "";
+  for (let id = 1; id <= 7; id++) {
+    const r = relays[String(id)];
+    if (!r) continue;
+    html += `
+      <div class="relay-card ${r.on ? 'on' : ''}">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:900;font-size:0.9rem;">${r.name}</span>
+            <span class="pill ${r.on ? 'ok' : 'info'}">${r.on ? 'ON' : 'OFF'}</span>
+          </div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">
+            Relay #${id} • Physical Pin ${r.phys_pin} → BCM ${r.bcm}
+          </div>
+          <div style="font-size:0.74rem;color:var(--soft);margin-top:3px;">${r.desc || ''}</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn emerald" style="flex:1;justify-content:center;" onclick="setRelay(${id}, true)">Turn ON</button>
+          <button class="btn danger" style="flex:1;justify-content:center;" onclick="setRelay(${id}, false)">Turn OFF</button>
+        </div>
+      </div>`;
+  }
+  wrap.innerHTML = html;
+}
+
+function drawLineChart(canvasId, seriesList, yMinOpt, yMaxOpt) {
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const w = cv.width = cv.clientWidth || 380;
+  const h = cv.height = cv.clientHeight || 155;
+  ctx.clearRect(0, 0, w, h);
+
+  const pad = { l: 38, r: 10, t: 12, b: 18 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+
+  let allVals = [];
+  seriesList.forEach(s => allVals.push(...s.data));
+  if (!allVals.length) return;
+  let ymin = yMinOpt !== undefined ? yMinOpt : Math.min(...allVals);
+  let ymax = yMaxOpt !== undefined ? yMaxOpt : Math.max(...allVals);
+  if (ymax - ymin < 1e-3) { ymin -= 1; ymax += 1; }
+  const margin = (ymax - ymin) * 0.08;
+  if (yMinOpt === undefined) ymin = Math.max(0, ymin - margin);
+  if (yMaxOpt === undefined) ymax += margin;
+
+  ctx.strokeStyle = "rgba(148,163,184,0.13)";
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "10px system-ui";
+  for (let i = 0; i <= 4; i++) {
+    const gy = pad.t + (ph * i / 4);
+    ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(w - pad.r, gy); ctx.stroke();
+    const val = ymax - ((ymax - ymin) * i / 4);
+    ctx.fillText(val.toFixed(val < 10 ? 2 : 0), 4, gy + 3);
+  }
+
+  seriesList.forEach(s => {
+    const arr = s.data;
+    if (arr.length < 2) return;
+    ctx.beginPath();
+    arr.forEach((v, idx) => {
+      const x = pad.l + (pw * idx / (arr.length - 1));
+      const y = pad.t + ph - ((v - ymin) / (ymax - ymin)) * ph;
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    if (s.fill) {
+      ctx.lineTo(pad.l + pw, pad.t + ph);
+      ctx.lineTo(pad.l, pad.t + ph);
+      ctx.closePath();
+      ctx.fillStyle = s.fill;
+      ctx.fill();
+    }
+  });
+}
+
+function drawProbChart() {
+  const cv = document.getElementById("cProbs");
+  if (!cv || !STATE) return;
+  const ctx = cv.getContext("2d");
+  const w = cv.width = cv.clientWidth || 380;
+  const h = cv.height = cv.clientHeight || 155;
+  ctx.clearRect(0, 0, w, h);
+
+  const probs = STATE.probabilities || {};
+  const rowH = Math.floor((h - 10) / STATE_LIST.length);
+  ctx.font = "bold 11px system-ui";
+  STATE_LIST.forEach((st, i) => {
+    const pct = Number(probs[st.name] || 0);
+    const y = 6 + i * rowH;
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillText(st.short, 6, y + 14);
+    const bx = 74, bw = w - 126;
+    ctx.fillStyle = "rgba(148,163,184,0.14)";
+    ctx.fillRect(bx, y + 4, bw, 13);
+    ctx.fillStyle = st.color;
+    ctx.fillRect(bx, y + 4, Math.max(2, bw * (pct / 100)), 13);
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillText(pct.toFixed(1) + "%", bx + bw + 6, y + 14);
+  });
+}
+
+function drawAllCharts() {
+  const h = HISTORY.slice(-70);
+  drawLineChart("cTds", [
+    { data: h.map(p => p.tds_before_ppm), color: "#fb923c" },
+    { data: h.map(p => p.tds_after_ppm), color: "#10b981", fill: "rgba(16,185,129,0.14)" },
+  ], 0);
+  drawLineChart("cRej", [
+    { data: h.map(p => p.tds_rejection_pct), color: "#38bdf8", fill: "rgba(56,189,248,0.16)" },
+  ], 0, 100);
+  drawLineChart("cTemp", [
+    { data: h.map(p => p.temp_c), color: "#f59e0b", fill: "rgba(245,158,11,0.14)" },
+  ], 10, 45);
+  drawLineChart("cFlow", [
+    { data: h.map(p => p.flow_lpm), color: "#22d3ee", fill: "rgba(34,211,238,0.14)" },
+  ], 0, 4.5);
+  drawLineChart("cVolt", [
+    { data: h.map(p => p.tds_before_v), color: "#a78bfa" },
+    { data: h.map(p => p.tds_after_v), color: "#34d399" },
+  ], 0, 3.3);
+  drawProbChart();
+}
+
+function renderAutomationMap() {
+  if (!STATE || !STATE.rules) return;
+  MAP_DRAFT = JSON.parse(JSON.stringify(STATE.rules.state_map));
+  PIN_DRAFT = JSON.parse(JSON.stringify(STATE.rules.relays_meta));
+  document.getElementById("ruleAutoExec").checked = !!STATE.rules.auto_execute;
+  document.getElementById("ruleInterlock").checked = !!STATE.rules.safety_interlock_v2_v3;
+  document.getElementById("ruleHaThresh").value = Math.round((STATE.rules.high_accuracy_threshold || 0.9) * 100);
+
+  const tb = document.getElementById("mapTableBody");
+  tb.innerHTML = STATE_LIST.map(st => {
+    const entry = MAP_DRAFT[st.name] || { relays: [], note: "" };
+    const cells = [1,2,3,4,5,6,7].map(rid => {
+      const on = (entry.relays || []).includes(rid);
+      return `<td><span class="map-chk ${on?'checked':''}" onclick="toggleMapCell('${st.name}', ${rid}, this)">${on?'ON':'—'}</span></td>`;
+    }).join("");
+    return `
+      <tr>
+        <td><strong style="color:${st.color}">${st.name}</strong></td>
+        ${cells}
+        <td><input class="inp" style="width:220px;" value="${(entry.note||'').replace(/"/g,'&quot;')}" oninput="MAP_DRAFT['${st.name}'].note=this.value"/></td>
+        <td><button class="btn emerald" style="padding:5px 10px;font-size:0.74rem;" onclick="execStateMap('${st.name}')">▶ Run</button></td>
+      </tr>`;
+  }).join("");
+
+  const ptb = document.getElementById("pinTableBody");
+  ptb.innerHTML = [1,2,3,4,5,6,7].map(rid => {
+    const m = PIN_DRAFT[String(rid)] || PIN_DRAFT[rid];
+    return `
+      <tr>
+        <td><strong>#${rid}</strong></td>
+        <td><input class="inp" style="width:210px;" value="${m.name}" oninput="PIN_DRAFT['${rid}'].name=this.value"/></td>
+        <td><input class="inp" type="number" style="width:76px;" value="${m.phys_pin}" oninput="PIN_DRAFT['${rid}'].phys_pin=Number(this.value)"/></td>
+        <td><input class="inp" type="number" style="width:76px;" value="${m.bcm}" oninput="PIN_DRAFT['${rid}'].bcm=Number(this.value)"/></td>
+        <td><input class="inp" style="width:260px;" value="${m.desc||''}" oninput="PIN_DRAFT['${rid}'].desc=this.value"/></td>
+      </tr>`;
+  }).join("");
+}
+
+function toggleMapCell(sname, rid, el) {
+  const arr = MAP_DRAFT[sname].relays || [];
+  const idx = arr.indexOf(rid);
+  if (idx >= 0) arr.splice(idx, 1); else arr.push(rid);
+  MAP_DRAFT[sname].relays = arr.sort((a,b)=>a-b);
+  const on = arr.includes(rid);
+  el.classList.toggle("checked", on);
+  el.textContent = on ? "ON" : "—";
+}
+
+async function saveAutomationMap() {
+  const res = await apiPost("/api/rules", {
+    auto_execute: document.getElementById("ruleAutoExec").checked,
+    safety_interlock_v2_v3: document.getElementById("ruleInterlock").checked,
+    high_accuracy_threshold: Number(document.getElementById("ruleHaThresh").value) / 100.0,
+    state_map: MAP_DRAFT,
+  });
+  toast(res.ok ? "✅ Automation Map saved & synced to Raspberry Pi!" : "❌ Error saving map");
+}
+
+async function saveRelayMeta() {
+  const res = await apiPost("/api/rules", { relays_meta: PIN_DRAFT });
+  toast(res.ok ? "✅ Pin configuration updated on Raspberry Pi!" : "❌ Pin update failed");
+}
+
+async function execStateMap(sname) {
+  const res = await apiPost("/api/command", { cmd: "execute_state_map", state_name: sname });
+  toast(res.ok ? `▶ Executed ${sname} → Relays [${(res.executed_relays||[]).join(", ")}]` : (res.error || "Failed"));
+}
+
+async function setRelay(id, on) {
+  const res = await apiPost("/api/command", { cmd: "set_relay", relay_id: id, on });
+  toast(res.ok ? `⚡ ${res.message}` : `⚠️ ${res.message}`);
+}
+function toggleRelayQuick(id) {
+  if (!STATE || !STATE.relays) return;
+  const cur = !!(STATE.relays[String(id)] && STATE.relays[String(id)].on);
+  setRelay(id, !cur);
+}
+async function emergencyStop() {
+  const res = await apiPost("/api/command", { cmd: "all_off" });
+  toast("🛑 " + (res.message || "All relays OFF"));
+}
+async function setModeLive() {
+  await apiPost("/api/command", { cmd: "set_mode_live" });
+  toast("📡 Switched to LIVE Raspberry Pi hardware sensors");
+}
+async function setSimState(sid) {
+  const autoApply = document.getElementById("chkSimAutoApply").checked;
+  const res = await apiPost("/api/command", { cmd: "set_sim_state", state_id: sid, auto_apply: autoApply });
+  toast(`🧪 Estimating state: ${res.state || sid}`);
+}
+async function toggleHighAccuracy() {
+  const wantLock = !(STATE && STATE.high_accuracy_locked);
+  const res = await apiPost("/api/command", { cmd: "high_accuracy", lock: wantLock });
+  if (res.high_accuracy_locked) {
+    toast(`⚡ HIGH ACCURACY LOCKED! Executed relays [${(res.info?.executed_relays||[]).join(", ")}]`);
+  } else {
+    toast("High-Accuracy Lock released");
+  }
+}
+async function applyManualLab() {
+  const vals = {
+    temp_c: Number(document.getElementById("slTemp").value),
+    tds_before_ppm: Number(document.getElementById("slTb").value),
+    tds_after_ppm: Number(document.getElementById("slTa").value),
+    flow_lpm: Number(document.getElementById("slFlow").value),
+    est_ph: Number(document.getElementById("slPh").value),
+    bio_risk_index: Number(document.getElementById("slBio").value),
+    float_closed: Number(document.getElementById("slFloat").value),
+  };
+  await apiPost("/api/command", { cmd: "set_manual_lab", values: vals });
+  toast("🔬 Manual Lab readings injected into AI engine");
+}
+async function saveHardwareSettings() {
+  const res = await apiPost("/api/config", { pulses_per_liter: Number(document.getElementById("cfgPulses").value) });
+  toast(res.ok ? "✅ Flow calibration saved" : "Error saving calibration");
+}
+async function saveApiConfig() {
+  const res = await apiPost("/api/config", {
+    api_key: document.getElementById("cfgApiKey").value.trim(),
+    active_low: document.getElementById("cfgActiveLow").checked,
+  });
+  toast(res.ok ? "✅ Gemini API & relay settings saved" : "Save error");
+}
+async function toggleGeminiLive() {
+  const enable = !(STATE && STATE.voice_live_active);
+  const res = await apiPost("/api/command", { cmd: "toggle_gemini_live", enable });
+  toast(res.ok ? (enable ? "🎙️ Gemini Live Voice starting..." : "⏹️ Gemini Live Voice stopped") : ("⚠️ " + (res.error || "Voice error")));
+}
+
+function appendChatBubble(role, content, ts) {
+  const box = document.getElementById("chatBox");
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  div.innerHTML = `<div class="meta">${role === 'user' ? 'You' : 'Gemini AquaPure AI'} • ${ts || new Date().toLocaleTimeString()}</div>${escapeHtml(content)}`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+}
+
+async function sendChat() {
+  const inp = document.getElementById("chatInput");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = "";
+  appendChatBubble("user", txt);
+  const btn = document.getElementById("btnSendChat");
+  btn.disabled = true; btn.textContent = "Thinking...";
+  try {
+    const res = await apiPost("/api/ai/chat", { message: txt });
+    appendChatBubble("assistant", res.reply || res.error || "Done");
+    if (res.executed && res.executed.length) toast("⚡ Gemini executed " + res.executed.length + " action(s) on Pi!");
+  } finally {
+    btn.disabled = false; btn.textContent = "Send to Gemini ▶";
+  }
+}
+function quickAsk(txt) {
+  document.getElementById("chatInput").value = txt;
+  sendChat();
+}
+
+async function triggerJob(cmd) {
+  const res = await apiPost("/api/command", { cmd });
+  toast(res.ok ? `🚀 Started: ${res.started}` : ("⚠️ " + (res.error || "Busy")));
+}
+
+function renderMatrixTable(mat) {
+  if (!mat || !mat.headers || !mat.headers.length) return "<div style='padding:14px;color:var(--muted)'>Not generated yet. Click Train AI above.</div>";
+  let h = `<table class="data-table"><thead><tr>${mat.headers.map(x=>`<th>${escapeHtml(x)}</th>`).join("")}</tr></thead><tbody>`;
+  h += mat.rows.map(r => `<tr>${r.map((c,i)=>`<td>${i===0?'<strong>'+escapeHtml(c)+'</strong>':escapeHtml(c)}</td>`).join("")}</tr>`).join("");
+  return h + "</tbody></table>";
+}
+
+async function loadReports() {
+  const r = await (await fetch("/api/reports")).json();
+  const s = r.summary || {};
+  const mc = s.metrics_multiclass || {};
+  const mb = s.metrics_binary || {};
+  document.getElementById("mAcc").textContent = mc.accuracy ? (mc.accuracy * 100).toFixed(2) + "%" : "--%";
+  document.getElementById("mRows").textContent = `Rows: ${(s.total_rows || 0).toLocaleString()}`;
+  document.getElementById("mF1").textContent = mc.macro_f1 ? mc.macro_f1.toFixed(4) : "--";
+  document.getElementById("mAuc").textContent = `ROC-AUC: ${mc.macro_roc_auc ? mc.macro_roc_auc.toFixed(4) : "--"}`;
+  document.getElementById("mBinAcc").textContent = mb.accuracy ? (mb.accuracy * 100).toFixed(2) + "%" : "--%";
+  document.getElementById("mBrier").textContent = `Brier: ${mb.brier_score !== undefined ? mb.brier_score : "--"}`;
+  document.getElementById("mLat").textContent = s.fast_inference_ms !== undefined ? s.fast_inference_ms + " ms" : "-- ms";
+  document.getElementById("mSkLat").textContent = `sklearn: ${s.sklearn_inference_ms !== undefined ? s.sklearn_inference_ms + " ms" : "--"}`;
+
+  document.getElementById("cmMultiWrap").innerHTML = renderMatrixTable(r.cm_multiclass);
+  document.getElementById("cmBinWrap").innerHTML = renderMatrixTable(r.cm_binary);
+  document.getElementById("repTextBox").textContent = r.classification_report || "Run Train AI to generate full report.";
+
+  const gg = document.getElementById("galleryGrid");
+  if (!r.images || !r.images.length) {
+    gg.innerHTML = `<div style="color:var(--muted);grid-column:1/-1;padding:12px;">No charts generated yet. Click <strong>1️⃣ Generate 300k Dataset</strong> then <strong>2️⃣ Train AI + 9 Poster Charts</strong> above.</div>`;
+  } else {
+    gg.innerHTML = r.images.map(img => `
+      <div class="chart-card">
+        <img src="${img.url}?t=${Date.now()}" alt="${escapeHtml(img.title)}" onclick="openZoom('${img.url}')" />
+        <div class="c-foot">
+          <div style="font-size:0.78rem;font-weight:700;">${escapeHtml(img.title)}<div style="font-size:0.7rem;color:var(--muted);">${img.size_kb} KB</div></div>
+          <a class="btn emerald" style="padding:5px 9px;font-size:0.73rem;" href="${img.download_url}">⬇ PNG</a>
+        </div>
+      </div>`).join("");
+  }
+}
+
+function openZoom(url) {
+  document.getElementById("lightboxImg").src = url + "?t=" + Date.now();
+  document.getElementById("lightbox").classList.add("open");
+}
+
+async function loadMemory() {
+  const r = await (await fetch("/api/memory")).json();
+  const sum = r.summary || {};
+  document.getElementById("dbStatsPills").innerHTML = `
+    <span class="pill info">Telemetry Rows: ${sum.total_telemetry || 0}</span>
+    <span class="pill ok">State Events: ${sum.total_events || 0}</span>
+    <span class="pill warn">Relay Actions: ${sum.total_relay_actions || 0}</span>
+    <span class="pill info">Gemini Messages: ${sum.total_ai_messages || 0}</span>
+  `;
+
+  document.getElementById("evtBody").innerHTML = (sum.recent_events || []).map(e => `
+    <tr>
+      <td>${escapeHtml((e.ts||"").slice(11))}</td>
+      <td>${escapeHtml(e.prev_state)} → <strong>${escapeHtml(e.new_state)}</strong></td>
+      <td>${((e.confidence||0)*100).toFixed(1)}%</td>
+      <td>${escapeHtml(e.trigger_source)}</td>
+      <td>${escapeHtml(e.applied_relays)}</td>
+    </tr>`).join("");
+
+  document.getElementById("relLogBody").innerHTML = (sum.recent_relay_actions || []).map(a => `
+    <tr>
+      <td>${escapeHtml((a.ts||"").slice(11))}</td>
+      <td>${escapeHtml(a.relay_name)}</td>
+      <td><strong>${escapeHtml(a.action)}</strong></td>
+      <td>${escapeHtml(a.source)}</td>
+      <td>${escapeHtml(a.note)}</td>
+    </tr>`).join("");
+
+  document.getElementById("telBody").innerHTML = (r.telemetry || []).slice(0, 50).map(t => `
+    <tr>
+      <td>${escapeHtml((t.ts||"").slice(11))}</td>
+      <td>${escapeHtml(t.mode)}</td>
+      <td><strong>${escapeHtml(t.state_name)}</strong></td>
+      <td>${t.temp_c}</td><td>${t.tds_before_ppm}</td><td>${t.tds_after_ppm}</td>
+      <td>${t.tds_rejection_pct}%</td><td>${t.flow_lpm}</td><td>${t.est_ph}</td><td>${t.bio_risk_index}</td>
+    </tr>`).join("");
+
+  const box = document.getElementById("chatBox");
+  if (box.children.length === 0 && (sum.recent_ai_messages || []).length) {
+    sum.recent_ai_messages.forEach(m => appendChatBubble(m.role, m.content, (m.ts || "").slice(11)));
+  }
+}
+
+async function clearHistory() {
+  if (!confirm("Clear recorded telemetry & event logs?")) return;
+  await apiPost("/api/command", { cmd: "clear_history" });
+  loadMemory();
+  toast("🗑️ Database history cleared");
+}
+
+async function loadAudioDevices() {
+  const d = await (await fetch("/api/audio/devices")).json();
+  const s1 = document.getElementById("selSink");
+  const s2 = document.getElementById("selSource");
+  s1.innerHTML = (d.sinks && d.sinks.length ? d.sinks : ["(No PipeWire speaker detected)"]).map(x => `<option value="${escapeHtml(x)}" ${x===d.default_sink?'selected':''}>${escapeHtml(x)}</option>`).join("");
+  s2.innerHTML = (d.sources && d.sources.length ? d.sources : ["(No PipeWire mic detected)"]).map(x => `<option value="${escapeHtml(x)}" ${x===d.default_source?'selected':''}>${escapeHtml(x)}</option>`).join("");
+}
+
+async function applyAudioDevices() {
+  const res = await apiPost("/api/audio/default", {
+    sink: document.getElementById("selSink").value,
+    source: document.getElementById("selSource").value,
+    play_test: true,
+  });
+  toast(res.ok ? "🔊 Audio defaults applied" : ("⚠️ " + (res.error || "pactl unavailable")));
+}
+
+async function boot() {
+  try {
+    const data = await (await fetch("/api/state")).json();
+    renderAll(data);
+    renderAutomationMap();
+    loadMemory();
+    loadReports();
+    connectWS(data.ws_port || 8765);
+  } catch (e) {
+    console.error(e);
+  }
+  setInterval(async () => {
+    if (!ws || ws.readyState !== 1) {
+      try {
+        const data = await (await fetch("/api/state")).json();
+        renderAll(data);
+      } catch (e) {}
+    }
+  }, 1500);
+}
+
+function connectWS(port) {
+  try {
+    const proto = location.protocol === "https:" ? "wss:" : "ws:";
+    ws = new WebSocket(`${proto}//${location.hostname}:${port}/`);
+    ws.onopen = () => setPill("pillWs", true, "LIVE WS CONNECTED", "ok");
+    ws.onmessage = ev => {
+      try { renderAll(JSON.parse(ev.data)); } catch (e) {}
+    };
+    ws.onclose = () => {
+      setPill("pillWs", false, "HTTP POLLING", "warn");
+      setTimeout(() => connectWS(port), 3000);
+    };
+  } catch (e) {
+    setPill("pillWs", false, "HTTP POLLING", "warn");
+  }
+}
+
+window.addEventListener("resize", drawAllCharts);
+boot();
+</script>
+
+<script>
+(function(){
+  if (!window.location.hostname.endsWith("github.io")) return;
+  window._piCloudUrl = "";
+  window.apiBase = () => window._piCloudUrl;
+  async function syncFromGithub() {
+    try {
+      const r = await fetch("./tunnel.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("no tunnel");
+      const j = await r.json();
+      if (!j.url) throw new Error("empty url");
+      window._piCloudUrl = j.url.replace(/\/$/, "");
+      const st = await fetch(window._piCloudUrl + "/api/state", { cache: "no-store" });
+      if (!st.ok) throw new Error("pi offline");
+      const p = await st.json();
+      if (typeof setPill === "function") setPill("wsPill", "ok", "Raspberry Pi Online (Cloud)");
+      if (!window._ghInitDone && typeof applyInit === "function") { window._ghInitDone = true; applyInit(p); }
+      else {
+        if (p.aac && typeof renderAAC === "function") renderAAC(p.aac);
+        if (p.sensors && typeof updateSensorsUI === "function") updateSensorsUI(p.sensors);
+        if (p.telemetry && typeof updateTelemetry === "function") updateTelemetry(p.telemetry);
+        if (p.voice && typeof updateVoiceUI === "function") updateVoiceUI(p.voice);
+        if (p.lcd && typeof updateLcdUI === "function") updateLcdUI(p.lcd);
+        if (p.history && typeof applyHistory === "function") applyHistory(p.history);
+        if (p.memory && typeof applyMemory === "function") applyMemory(p.memory);
+        if (p.data && typeof applyDashData === "function") applyDashData(p.data);
+      }
+    } catch (e) {
+      if (typeof setPill === "function") setPill("wsPill", "danger", "Raspberry Pi Offline — Waiting...");
+    }
+  }
+  setInterval(syncFromGithub, 2000);
+  window.addEventListener("load", syncFromGithub);
+})();
+</script>
+
+</body>
+</html>
