@@ -1,0 +1,31 @@
+=== NEXTRONIC AQUAPURE AI — 6-STATE CLASSIFICATION REPORT ===
+
+                     precision    recall  f1-score   support
+
+       PURE_OPTIMAL     1.0000    1.0000    1.0000     10000
+       ACIDIC_WATER     1.0000    1.0000    1.0000     10000
+ALKALINE_BASE_WATER     1.0000    0.9999    0.9999     10000
+ MICROBIAL_BIO_RISK     1.0000    0.9999    0.9999     10000
+  HIGH_TDS_SALINITY     1.0000    1.0000    1.0000     10000
+ FLOW_OR_TANK_FAULT     0.9998    1.0000    0.9999     10000
+
+           accuracy                         1.0000     60000
+          macro avg     1.0000    1.0000    1.0000     60000
+       weighted avg     1.0000    1.0000    1.0000     60000
+
+=== BINARY SAFETY GATE (SAFE_PURE vs ACTION_NEEDED) ===
+
+               precision    recall  f1-score   support
+
+    SAFE_PURE     1.0000    1.0000    1.0000     10000
+ACTION_NEEDED     1.0000    1.0000    1.0000     50000
+
+     accuracy                         1.0000     60000
+    macro avg     1.0000    1.0000    1.0000     60000
+ weighted avg     1.0000    1.0000    1.0000     60000
+
+=== REAL HARDWARE HOLDOUT ===
+{
+  "samples": 0,
+  "accuracy": null
+}

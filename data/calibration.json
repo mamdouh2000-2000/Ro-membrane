@@ -1,0 +1,8 @@
+{
+  "temp_nominal_c": 23.0,
+  "tds_before_nominal_ppm": 280.0,
+  "tds_after_nominal_ppm": 24.0,
+  "flow_pulses_per_liter": 450.0,
+  "ads_address": "0x48",
+  "generated_at": "2026-12-24T01:36:33"
+}

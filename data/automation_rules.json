@@ -1,0 +1,100 @@
+{
+  "auto_execute": false,
+  "safety_interlock_v2_v3": true,
+  "safety_pump_require_flow_path": true,
+  "high_accuracy_threshold": 0.9,
+  "relays_meta": {
+    "1": {
+      "name": "Valve 1 - Good Water",
+      "bcm": 17,
+      "phys_pin": 11,
+      "role": "valve",
+      "desc": "Purified RO outlet valve"
+    },
+    "2": {
+      "name": "Valve 2 - Acid Dosing",
+      "bcm": 22,
+      "phys_pin": 15,
+      "role": "valve",
+      "desc": "Acid / pH-down dosing path"
+    },
+    "3": {
+      "name": "Valve 3 - Base Dosing",
+      "bcm": 23,
+      "phys_pin": 16,
+      "role": "valve",
+      "desc": "Alkaline / pH-up dosing path"
+    },
+    "4": {
+      "name": "Valve 4 - Water Inlet",
+      "bcm": 26,
+      "phys_pin": 37,
+      "role": "valve",
+      "desc": "Raw feed water inlet valve"
+    },
+    "5": {
+      "name": "Valve 5 - Drain / Bio-Flush",
+      "bcm": 20,
+      "phys_pin": 38,
+      "role": "valve",
+      "desc": "Reject / microbial flush drain"
+    },
+    "6": {
+      "name": "Main RO Pump",
+      "bcm": 16,
+      "phys_pin": 36,
+      "role": "pump",
+      "desc": "High-pressure RO booster pump"
+    },
+    "7": {
+      "name": "Valve 6 - Aux / Backwash",
+      "bcm": 27,
+      "phys_pin": 13,
+      "role": "valve",
+      "desc": "Auxiliary / membrane backwash valve"
+    }
+  },
+  "state_map": {
+    "PURE_OPTIMAL": {
+      "relays": [
+        1,
+        4,
+        6
+      ],
+      "note": "Open Inlet (V4) + Good Water (V1) + Main RO Pump"
+    },
+    "ACIDIC_WATER": {
+      "relays": [],
+      "note": "Script rule: لما المية تبقى أسيد شغل فالف 3 وفالف 4 والبمب"
+    },
+    "ALKALINE_BASE_WATER": {
+      "relays": [
+        2,
+        4,
+        6
+      ],
+      "note": "Open Acid Neutralizer (V2) + Inlet (V4) + Main Pump"
+    },
+    "MICROBIAL_BIO_RISK": {
+      "relays": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "note": "Divert to Bio-Flush Drain (V5) + Aux/Sanitize (V6) + Pump"
+    },
+    "HIGH_TDS_SALINITY": {
+      "relays": [
+        4,
+        5,
+        6
+      ],
+      "note": "Reject High-TDS Water via Drain (V5) + Inlet (V4) + Pump"
+    },
+    "FLOW_OR_TANK_FAULT": {
+      "relays": [],
+      "note": "Emergency Safe Stop — All Valves & Pump OFF"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+numpy
+scikit-learn
+joblib
+matplotlib
+websockets
+google-genai
+smbus2
+gpiozero
+openpyxl
